@@ -33,3 +33,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Replaced the broken "Could not fetch total commits" stats card with an in-repo equivalent.
 - Removed the two outdated e-commerce pinned cards.
+- Profile refresh workflow failed on every run: a nested-quote f-string in the stats card title is a SyntaxError on Python 3.11 (the version CI uses).
+- Streak card now uses the same logic as github-readme-streak-stats (used in v1.0.0): today with no contributions no longer adds a day to the current streak, a broken streak shows today's date, and the total range starts at the first contribution.

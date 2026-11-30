@@ -299,63 +299,42 @@ def fetch_contributions(token, user, created_at):
 def compute_streaks(calendar, today=None):
     """Compute current/longest streaks from a ``{date: contributionCount}`` map.
 
-    A day counts as active when ``contributionCount > 0``. Today is included in
-    the current streak even when it has no contributions yet (the day is not
-    over, so it does not break the streak).
+    Port of ``getContributionStats`` from github-readme-streak-stats, the
+    service the v1.0.0 README used: a day with no contributions resets the
+    current streak, except today, which neither counts nor breaks it.
     """
     today = today or date.today()
-    active = set()
-    for d, count in calendar.items():
+    days = sorted(
+        (date.fromisoformat(d), count) for d, count in calendar.items()
+        if date.fromisoformat(d) <= today
+    )
+    first = days[0][0] if days else today
+    total = 0
+    first_contribution = None
+    cur_len, cur_start, cur_end = 0, first, first
+    long_len, long_start, long_end = 0, first, first
+    for d, count in days:
+        total += count
         if count > 0:
-            active.add(date.fromisoformat(d))
-
-    def count_back(end):
-        d = end
-        while d in active:
-            d -= timedelta(days=1)
-        return d + timedelta(days=1)
-
-    if today in active:
-        current_start = count_back(today)
-        current_end = today
-    elif (today - timedelta(days=1)) in active:
-        current_start = count_back(today - timedelta(days=1))
-        current_end = today
-    else:
-        current_start = None
-        current_end = None
-
-    longest = 0
-    longest_start = None
-    longest_end = None
-    run_start = None
-    run_end = None
-    for d in sorted(active):
-        if run_start is None:
-            run_start = run_end = d
-        elif d == run_end + timedelta(days=1):
-            run_end = d
-        else:
-            length = (run_end - run_start).days + 1
-            if length > longest:
-                longest, longest_start, longest_end = length, run_start, run_end
-            run_start = run_end = d
-    if run_start is not None:
-        length = (run_end - run_start).days + 1
-        if length > longest:
-            longest, longest_start, longest_end = length, run_start, run_end
-
-    total_start = min((date.fromisoformat(d) for d in calendar), default=today)
+            cur_len += 1
+            cur_end = d
+            if cur_len == 1:
+                cur_start = d
+            first_contribution = first_contribution or d
+            if cur_len > long_len:
+                long_len, long_start, long_end = cur_len, cur_start, cur_end
+        elif d != today:
+            cur_len, cur_start, cur_end = 0, today, today
 
     return {
-        "current_length": (current_end - current_start).days + 1 if current_start else 0,
-        "current_start": current_start,
-        "current_end": current_end,
-        "longest_length": longest,
-        "longest_start": longest_start,
-        "longest_end": longest_end,
-        "total_start": total_start,
-        "total_contributions": sum(calendar.values()),
+        "current_length": cur_len,
+        "current_start": cur_start,
+        "current_end": cur_end,
+        "longest_length": long_len,
+        "longest_start": long_start,
+        "longest_end": long_end,
+        "total_start": first_contribution or first,
+        "total_contributions": total,
     }
 
 
@@ -548,7 +527,7 @@ def render_stats(d):
         'xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub stats">',
         _bg(width, height),
         f'<text x="24" y="38" font-family="{FONT}" font-size="18" font-weight="700" '
-        f'fill="{ACCENT}">{esc("Allan's GitHub Stats")}</text>',
+        f'fill="{ACCENT}">Allan&#39;s GitHub Stats</text>',
     ]
     icon_scale = 14 / 16
     y = 66
