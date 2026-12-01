@@ -25,7 +25,7 @@
 <circle cx="29" cy="152" r="5" fill="#663399"/>
 <text x="40" y="156" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">CSS <tspan fill="#8b949e">4.11%</tspan></text>
 <circle cx="245" cy="152" r="5" fill="#3572A5"/>
-<text x="256" y="156" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">Python <tspan fill="#8b949e">1.92%</tspan></text>
+<text x="256" y="156" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">Python <tspan fill="#8b949e">1.91%</tspan></text>
 <circle cx="29" cy="174" r="5" fill="#8b949e"/>
 <text x="40" y="178" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">Other <tspan fill="#8b949e">6.74%</tspan></text>
 </svg>
