@@ -2,13 +2,13 @@
 <rect width="495" height="195" rx="12" fill="#0d1117"/>
 <text x="24" y="38" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="18" font-weight="700" fill="#58a6ff">Top Languages</text>
 <rect x="24.0" y="54" width="154.2" height="10" fill="#DA5B0B"/>
-<rect x="178.2" y="54" width="64.5" height="10" fill="#AA6746"/>
+<rect x="178.2" y="54" width="64.4" height="10" fill="#AA6746"/>
 <rect x="242.7" y="54" width="55.9" height="10" fill="#3178c6"/>
 <rect x="298.5" y="54" width="49.4" height="10" fill="#f1e05a"/>
 <rect x="347.9" y="54" width="41.7" height="10" fill="#e34c26"/>
 <rect x="389.6" y="54" width="24.0" height="10" fill="#00ADD8"/>
 <rect x="413.6" y="54" width="17.9" height="10" fill="#663399"/>
-<rect x="431.4" y="54" width="8.3" height="10" fill="#3572A5"/>
+<rect x="431.5" y="54" width="8.3" height="10" fill="#3572A5"/>
 <rect x="439.8" y="54" width="31.2" height="10" fill="#8b949e"/>
 <circle cx="29" cy="86" r="5" fill="#DA5B0B"/>
 <text x="40" y="90" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">Jupyter Notebook <tspan fill="#8b949e">34.50%</tspan></text>
@@ -21,7 +21,7 @@
 <circle cx="29" cy="130" r="5" fill="#e34c26"/>
 <text x="40" y="134" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">HTML <tspan fill="#8b949e">9.33%</tspan></text>
 <circle cx="245" cy="130" r="5" fill="#00ADD8"/>
-<text x="256" y="134" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">Go <tspan fill="#8b949e">5.37%</tspan></text>
+<text x="256" y="134" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">Go <tspan fill="#8b949e">5.36%</tspan></text>
 <circle cx="29" cy="152" r="5" fill="#663399"/>
 <text x="40" y="156" font-family="'Segoe UI', Ubuntu, -apple-system, BlinkMacSystemFont, sans-serif" font-size="12" fill="#ffffff">CSS <tspan fill="#8b949e">3.99%</tspan></text>
 <circle cx="245" cy="152" r="5" fill="#3572A5"/>
